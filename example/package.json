@@ -11,5 +11,8 @@
     "playwright-bdd": "^9.2.1",
     "playwright-cucumber-vite-component-testing": "file:..",
     "vite": "^8.4.4"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }

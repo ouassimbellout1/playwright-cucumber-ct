@@ -13,7 +13,7 @@ const testDir = definePlaywrightCucumberConfig({
 export default defineConfig({
   testDir,
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://127.0.0.1:5173',
   },
   webServer: createViteWebServerConfig({
     command: 'playwright-component-vite-server --root . --host 127.0.0.1',
