@@ -6,6 +6,6 @@ tests a Stencil counter component compiled as a custom element.
 ```sh
 npm --prefix .. install
 npm install --install-links
-npx playwright install chromium
+npx playwright install chrome
 npm test
 ```
