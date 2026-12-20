@@ -62,6 +62,10 @@ CLI options:
 - `--host`: network interface Vite binds to (default: `127.0.0.1`);
 - `--allowed-host`: optional host name accepted by Vite, for example when using a tunnel.
 
+## Examples
+
+The Stencil example is in [`example/`](./example/). Additional Cucumber examples cover [React](./examples/react/), [Vue](./examples/vue/), [Svelte](./examples/svelte/), and [Angular](./examples/angular/) with AnalogJS's Vite plugin.
+
 ## API
 
 ### `definePlaywrightCucumberConfig(config)`

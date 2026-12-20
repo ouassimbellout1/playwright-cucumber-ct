@@ -1,0 +1,18 @@
+import { defineConfig } from '@playwright/test';
+import { createViteWebServerConfig, definePlaywrightCucumberConfig } from 'playwright-cucumber-vite-component-testing';
+
+const testDir = definePlaywrightCucumberConfig({
+  features: 'tests/features/**/*.feature',
+  steps: 'tests/steps/**/*.ts',
+  outputDir: 'node_modules/.cache/playwright-bdd',
+});
+
+export default defineConfig({
+  testDir,
+  use: { baseURL: 'http://127.0.0.1:5173', channel: 'chrome' },
+  webServer: createViteWebServerConfig({
+    command: 'vite --host 127.0.0.1 --port 5173 --strictPort',
+    cwd: process.cwd(),
+    stdoutPattern: /http:\/\/(?<component_test_host>[^:/\s]+):(?<component_test_port>\d+)\//,
+  }),
+});

@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+examples/*/test-results/
+examples/*/playwright-report/
 *.log
 .env
 .env.*
