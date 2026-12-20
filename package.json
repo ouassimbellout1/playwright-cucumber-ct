@@ -1,0 +1,58 @@
+{
+  "name": "playwright-cucumber-vite-component-testing",
+  "version": "0.1.4",
+  "description": "Helpers for Playwright BDD component testing with Vite.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "playwright-component-vite-server": "./dist/server.cjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/server.ts --bundle --platform=node --format=cjs --outfile=dist/server.cjs --packages=external",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "vite",
+    "component-testing",
+    "bdd"
+  ],
+  "author": "Ouassim Bellout",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ouassimbellout1/playwright-cucumber-vite-component-testing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ouassimbellout1/playwright-cucumber-vite-component-testing/issues"
+  },
+  "homepage": "https://github.com/ouassimbellout1/playwright-cucumber-vite-component-testing",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "playwright-bdd": ">=9",
+    "vite": ">=8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
