@@ -3,11 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "bddgen && playwright test",
+    "build:components": "stencil build",
+    "test": "npm run build:components && bddgen && playwright test",
     "bddgen": "bddgen"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "@stencil/core": "^4.45.6",
     "playwright-bdd": "^9.2.1",
     "playwright-cucumber-vite-component-testing": "file:..",
     "vite": "^8.4.4"
