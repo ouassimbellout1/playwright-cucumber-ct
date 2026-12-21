@@ -1,4 +1,4 @@
-# @wassims/playwright-cucumber-ct
+# @wassimsfrom/playwright-cucumber-ct
 
 Helpers for Playwright component testing with Cucumber feature files and a Vite server.
 
@@ -11,7 +11,7 @@ The package provides:
 ## Installation
 
 ```bash
-npm install -D @wassims/playwright-cucumber-ct
+npm install -D @wassimsfrom/playwright-cucumber-ct
 ```
 
 The package expects these peer dependencies:
@@ -32,7 +32,7 @@ import { defineConfig } from '@playwright/test';
 import {
   createViteWebServerConfig,
   definePlaywrightCucumberConfig,
-} from '@wassims/playwright-cucumber-ct';
+} from '@wassimsfrom/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
