@@ -1,5 +1,5 @@
 {
-  "name": "@wassims/playwright-cucumber-ct",
+  "name": "@wassimsfrom/playwright-cucumber-ct",
   "version": "0.1.4",
   "description": "Helpers for Playwright BDD component testing with Vite.",
   "type": "module",
@@ -35,7 +35,7 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ouassimbellout1/playwright-cucumber-ct.git"
+    "url": "git+https://github.com/ouassimbellout1/playwright-cucumber-ct/"
   },
   "bugs": {
     "url": "https://github.com/ouassimbellout1/playwright-cucumber-ct/issues"
