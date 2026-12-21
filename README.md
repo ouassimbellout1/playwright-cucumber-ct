@@ -1,5 +1,6 @@
 # @wassimsfrom/playwright-cucumber-ct
 
+[![Build](https://img.shields.io/github/actions/workflow/status/ouassimbellout1/playwright-cucumber-ct/publish-packages.yml?branch=main&label=Build&logo=github)](https://github.com/ouassimbellout1/playwright-cucumber-ct/actions/workflows/publish-packages.yml)
 [![npm version](https://img.shields.io/npm/v/@wassimsfrom/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
 [![npm downloads](https://img.shields.io/npm/dm/@wassimsfrom/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
 
