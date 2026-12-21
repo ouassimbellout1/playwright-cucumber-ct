@@ -82,8 +82,3 @@ Options:
 - `cwd`: working directory used by Playwright;
 - `stdoutPattern`: regular expression that identifies the server URL;
 - `reuseExistingServer`: optional override for the default `!process.env.CI`.
-
-## Release 0.1.4
-
-Adds the `playwright-component-vite-server` CLI for starting the Vite server
-used by component tests.
