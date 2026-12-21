@@ -1,6 +1,6 @@
 {
   "name": "@wassimsfrom/playwright-cucumber-ct",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Helpers for Playwright BDD component testing with Vite.",
   "type": "module",
   "exports": {
