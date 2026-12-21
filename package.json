@@ -1,6 +1,6 @@
 {
   "name": "@wassimsfrom/playwright-cucumber-ct",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Cucumber BDD integration helpers for Playwright Component Testing with Vite. Configure Gherkin feature files and a standalone Vite development server.",
   "type": "module",
   "main": "./dist/index.cjs",
