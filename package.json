@@ -1,8 +1,11 @@
 {
   "name": "@wassimsfrom/playwright-cucumber-ct",
   "version": "0.1.6",
-  "description": "Helpers for Playwright BDD component testing with Vite.",
+  "description": "Cucumber BDD integration helpers for Playwright Component Testing with Vite. Configure Gherkin feature files and a standalone Vite development server.",
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -10,8 +13,6 @@
       "require": "./dist/index.cjs"
     }
   },
-  "main": "./dist/index.cjs",
-  "types": "./dist/index.d.ts",
   "bin": {
     "playwright-component-vite-server": "./dist/server.cjs"
   },
@@ -21,26 +22,41 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/server.ts --bundle --platform=node --format=cjs --outfile=dist/server.cjs --packages=external",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm run build"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "npm run build"
   },
   "keywords": [
     "playwright",
+    "playwright-component-testing",
+    "playwright-bdd",
+    "playwright-cucumber",
     "cucumber",
-    "vite",
+    "gherkin",
+    "bdd",
+    "behavior-driven-development",
     "component-testing",
-    "bdd"
+    "vite",
+    "vite-server",
+    "vite-plugin",
+    "typescript",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "stencil",
+    "test-automation",
+    "browser-testing"
   ],
   "author": "Ouassim Bellout",
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ouassimbellout1/playwright-cucumber-ct/"
+    "url": "git+https://github.com/ouassimbellout1/playwright-cucumber-ct.git"
   },
   "bugs": {
     "url": "https://github.com/ouassimbellout1/playwright-cucumber-ct/issues"
   },
-  "homepage": "https://github.com/ouassimbellout1/playwright-cucumber-ct",
+  "homepage": "https://github.com/ouassimbellout1/playwright-cucumber-ct#readme",
   "publishConfig": {
     "access": "public"
   },
