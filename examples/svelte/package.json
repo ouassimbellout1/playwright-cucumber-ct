@@ -2,13 +2,15 @@
   "name": "playwright-cucumber-vite-svelte-example",
   "private": true,
   "type": "module",
-  "scripts": { "test": "bddgen && playwright test" },
+  "scripts": {
+    "test:ct": "bddgen && playwright test"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.62.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.0",
     "@types/node": "^26.6.12",
     "playwright-bdd": "^9.2.1",
-    "playwright-cucumber-vite-component-testing": "file:../..",
+    "@wassims/playwright-cucumber-ct": "file:../..",
     "svelte": "^5.56.1",
     "vite": "^8.4.4"
   }

@@ -1,5 +1,5 @@
-Feature: Vue counter
-  Scenario: Increment the counter
-    Given the Vue counter is open
-    When I increment the counter
-    Then the counter displays 1
+Feature: Button component
+  Scenario: Click the button
+    Given the button is mounted
+    When I click the button
+    Then the button is visible

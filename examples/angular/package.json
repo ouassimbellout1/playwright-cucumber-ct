@@ -2,7 +2,9 @@
   "name": "playwright-cucumber-vite-angular-example",
   "private": true,
   "type": "module",
-  "scripts": { "test": "bddgen && playwright test" },
+  "scripts": {
+    "test:ct": "bddgen && playwright test"
+  },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "^3.2.0",
     "@angular/build": "^21.0.0",
@@ -11,10 +13,10 @@
     "@angular/compiler-cli": "^21.0.0",
     "@angular/core": "^21.0.0",
     "@angular/platform-browser": "^21.0.0",
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.62.0",
     "@types/node": "^26.6.12",
     "playwright-bdd": "^9.2.1",
-    "playwright-cucumber-vite-component-testing": "file:../..",
+    "@wassims/playwright-cucumber-ct": "file:../..",
     "rxjs": "^7.8.2",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",

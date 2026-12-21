@@ -3,5 +3,5 @@ import angular from '@analogjs/vite-plugin-angular';
 
 export default defineConfig({
   resolve: { mainFields: ['module'] },
-  plugins: [angular()],
+  plugins: [angular({ tsconfig: 'tsconfig.json' })],
 });

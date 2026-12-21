@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import {
   createViteWebServerConfig,
   definePlaywrightCucumberConfig,
-} from 'playwright-cucumber-vite-component-testing';
+} from '@wassims/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
@@ -13,7 +13,7 @@ const testDir = definePlaywrightCucumberConfig({
 export default defineConfig({
   testDir,
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: 'http://127.0.0.1:5173/component-gallery.html',
     channel: 'chrome',
   },
   webServer: createViteWebServerConfig({

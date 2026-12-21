@@ -1,4 +1,4 @@
-# playwright-cucumber-vite-component-testing
+# @wassims/playwright-cucumber-ct
 
 Helpers for Playwright component testing with Cucumber feature files and a Vite server.
 
@@ -11,7 +11,7 @@ The package provides:
 ## Installation
 
 ```bash
-npm install -D playwright-cucumber-vite-component-testing
+npm install -D @wassims/playwright-cucumber-ct
 ```
 
 The package expects these peer dependencies:
@@ -32,7 +32,7 @@ import { defineConfig } from '@playwright/test';
 import {
   createViteWebServerConfig,
   definePlaywrightCucumberConfig,
-} from 'playwright-cucumber-vite-component-testing';
+} from '@wassims/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
@@ -64,7 +64,7 @@ CLI options:
 
 ## Examples
 
-The Stencil example is in [`example/`](./example/). Additional Cucumber examples cover [React](./examples/react/), [Vue](./examples/vue/), [Svelte](./examples/svelte/), and [Angular](./examples/angular/) with AnalogJS's Vite plugin.
+The examples in [`examples/`](./examples/) cover React, Vue, Svelte, Angular, and Stencil. Each Cucumber step inserts `<button></button>` into the Vite page's `#root` element, clicks it, and checks that it is visible. The package provides the BDD and Vite server configuration.
 
 ## API
 

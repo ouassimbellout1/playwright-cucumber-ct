@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { createViteWebServerConfig, definePlaywrightCucumberConfig } from 'playwright-cucumber-vite-component-testing';
+import { createViteWebServerConfig, definePlaywrightCucumberConfig } from '@wassims/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
@@ -9,7 +9,7 @@ const testDir = definePlaywrightCucumberConfig({
 
 export default defineConfig({
   testDir,
-  use: { baseURL: 'http://127.0.0.1:5173', channel: 'chrome' },
+  use: { baseURL: 'http://127.0.0.1:5173/component-gallery.html', channel: 'chrome' },
   webServer: createViteWebServerConfig({
     command: 'vite --host 127.0.0.1 --port 5173 --strictPort',
     cwd: process.cwd(),

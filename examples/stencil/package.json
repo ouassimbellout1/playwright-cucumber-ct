@@ -1,18 +1,18 @@
 {
-  "name": "playwright-cucumber-vite-component-testing-example",
+  "name": "@wassims/playwright-cucumber-ct-example",
   "private": true,
   "type": "module",
   "scripts": {
     "build:components": "stencil build",
-    "test": "npm run build:components && bddgen && playwright test",
-    "bddgen": "bddgen"
+    "bddgen": "bddgen",
+    "test:ct": "npm run build:components && bddgen && playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.62.0",
     "@stencil/core": "^4.45.6",
     "@types/node": "^26.6.12",
     "playwright-bdd": "^9.2.1",
-    "playwright-cucumber-vite-component-testing": "file:..",
+    "@wassims/playwright-cucumber-ct": "file:../..",
     "vite": "^8.4.4"
   },
   "allowScripts": {
