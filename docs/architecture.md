@@ -1,27 +1,31 @@
 # Architecture
 
-The package has three parts:
+The package exposes three distinct paths:
 
-1. `MountRegistry` holds named renderer adapters, validates selection, and forwards each mount call to the chosen renderer.
-2. Framework entry points register renderer functions under stable names. They import no framework runtime, so projects retain control of framework versions, component compilation, and browser setup.
-3. The package exports a `playwright-bdd` test instance with a universal `mount` fixture. It routes raw markup through HTML mounting and custom element tags through the configured gallery story map. The BDD and server helpers wrap `playwright-bdd` configuration and provide a standalone Vite server command.
+1. The default Cucumber path exports `test` and `createBdd`. Its `mount` fixture sends story IDs to an application-owned gallery and plain markup to the HTML renderer.
+2. The lower-level `MountRegistry` is an opt-in API. Framework adapter entries register callbacks with this registry; the package fixture does not select those framework adapters directly.
+3. The Vite server CLI is an optional way to start a test server. BDD configuration and server startup are separate from component rendering.
 
 ```mermaid
 flowchart LR
-  BDD["playwright-bdd steps"] --> Fixture["package test.mount"]
-  Fixture --> Route{"markup kind"}
-  Route -->|"plain HTML"| HTML["HTML adapter"]
-  Route -->|"mapped component tag"| Gallery["application component gallery"]
-  Gallery --> Framework{"application renderer"}
+  Project["test project"] --> Steps["playwright-bdd steps"]
+  Steps --> Fixture["package test.mount"]
+  Fixture --> Route{"mount input"}
+  Route -->|"HTML markup"| HTML["HTML renderer"]
+  Route -->|"story ID"| Gallery["application component gallery"]
+  Gallery --> Framework{"framework renderer"}
   Framework --> React["React"]
   Framework --> Vue["Vue"]
   Framework --> Svelte["Svelte"]
   Framework --> Angular["Angular"]
   Framework --> Stencil["Stencil"]
-  RegistryUser["custom registry users"] --> Registry["MountRegistry"]
-  Registry --> Adapters["registered adapter callbacks"]
+  Project --> Config["BDD configuration helpers"]
+  Project -. optional .-> Server["Vite server CLI"]
+  Server --> Gallery
+  RegistryUser["custom registry users"] --> Registry["MountRegistry API"]
+  Registry --> Adapters["registered callbacks"]
 ```
 
-The package-managed fixture lets steps call `mount('<button-component></button-component>')` or `mount('<button>Save</button>')`. The component tag maps to a gallery story ID, and the HTML goes through the built-in HTML adapter. The package owns the fixture and registry; each application still supplies the Vite gallery that renders its framework components.
+The package-managed fixture lets steps call `mount('Button/Default')` or `mount('<button>Save</button>')`. Story IDs go to the application's gallery, which owns framework-specific rendering. Raw markup goes to the HTML renderer. The registry and its framework adapter callbacks are available separately for custom integrations.
 
-Playwright's gallery contract is framework agnostic. React, Vue, Svelte, Angular, and Stencil galleries can expose the same story ID while keeping their own compile and render configuration. The specialized adapter entry points serve projects using the lower-level registry directly; the package fixture routes component tags through the configured gallery.
+Playwright's gallery contract is framework agnostic: each framework can expose the same story ID while keeping its own compile and render setup. This follows Playwright's documented component-testing model, where the project serves a story gallery and `mount` resolves stories through it. The package does not claim that its lower-level React, Vue, Svelte, Angular, and Stencil callbacks are automatically selected by the default fixture.

@@ -46,7 +46,7 @@ The package builds on existing Playwright and `playwright-bdd` functionality rat
 
 ## Universal Mounting
 
-Use the package-provided `test` fixture in Cucumber steps:
+Use story IDs for framework components and markup strings for plain HTML:
 
 ```ts
 import { createBdd, test } from '@wassert/playwright-cucumber-ct';
@@ -55,13 +55,13 @@ export { test };
 const { Given } = createBdd(test);
 
 Given('the button is mounted', async ({ mount }) => {
-  await mount('<button-component></button-component>');
+  await mount('Button/Default');
 });
 ```
 
-`test` supplies the same `mount` fixture in every framework example. The package maps `button-component` to the `Button/Default` story and sends ordinary markup to its built-in HTML adapter. `createUniversalTest({ componentStories })` lets a project map other custom element tags to gallery stories.
+`test` supplies the same `mount` fixture in every framework example. A story ID is passed to the project's component gallery; ordinary markup is sent to the package's HTML renderer. `createUniversalTest({ componentStories })` optionally lets a project map custom-element tags to story IDs. The package has no framework-specific default component mapping.
 
-The lower-level registry remains available from `/mount` for projects that want to register renderer callbacks themselves. Specialized adapter entries are available from `/react`, `/vue`, `/svelte`, `/angular`, and `/stencil`.
+The lower-level registry is a separate opt-in API at `/mount` for projects that want to register renderer callbacks themselves. Specialized adapter entries are available from `/react`, `/vue`, `/svelte`, `/angular`, and `/stencil`.
 
 ---
 
@@ -82,14 +82,14 @@ Each example loads its framework's Button component into a small gallery, then v
 Each example:
 
 1. Loads a page served by Vite.
-2. Calls `mount('<button-component></button-component>')` to mount its framework Button.
+2. Calls `mount('Button/Default')` to mount its framework Button story.
 3. Clicks the button component.
 4. Verifies that its displayed count changes.
 5. Calls `mount('<button>Save</button>')` to mount raw HTML.
 
 There is no project-owned Playwright fixture. Each example imports `test` and `createBdd` from this package.
 
-The fixture maps `<button-component>` to the `Button/Default` story exposed by the example gallery. Framework applications provide that gallery using their own renderer and build setup; the same step definition works in every example.
+Each application exposes the `Button/Default` story through its gallery using its own renderer and build setup. The step definition is the same in every example.
 
 ---
 
@@ -220,11 +220,11 @@ A component step calls the package-provided universal mount fixture:
 
 ```ts
 Given('the button is mounted', async ({ mount }) => {
-  await mount('<button-component></button-component>');
+  await mount('Button/Default');
 });
 ```
 
-The fixture resolves `<button-component>` to the Button story in the framework gallery. Steps use the same custom-element markup across React, Vue, Svelte, Angular, and Stencil.
+The story ID keeps the step independent of the framework. Each application's gallery resolves that ID to its local component implementation. A project that prefers a custom-element shorthand can opt into a `componentStories` mapping.
 
 These Playwright operations must be wrapped in the appropriate `playwright-bdd` step definitions.
 
@@ -450,14 +450,14 @@ This separation can help teams organize their tests around readable behavioral s
 
 This package does not replace `playwright-bdd`.
 
-It adds a universal mount registry and framework adapter registration alongside its BDD and Vite configuration helpers.
+It adds a package-managed mount fixture, an optional lower-level adapter registry, and BDD and Vite configuration helpers.
 
 | Tool | Responsibility |
 |------|----------------|
 | Playwright | Browser automation and test execution |
 | playwright-bdd | Gherkin integration with the Playwright test runner |
 | Vite | Development server |
-| @wassert/playwright-cucumber-ct | Universal mount registry, framework adapters, BDD configuration, and Vite server integration |
+| @wassert/playwright-cucumber-ct | Story-gallery mount fixture, optional adapter registry, BDD configuration, and Vite server helper |
 
 Use this package when you want these configuration helpers in a component-focused testing project.
 

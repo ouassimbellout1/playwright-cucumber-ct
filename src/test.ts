@@ -20,19 +20,15 @@ interface GalleryWindow {
   unmount: () => Promise<void>;
 }
 
-const defaultComponentStories = {
-  'button-component': 'Button/Default',
-};
-
 /**
  * Extend playwright-bdd's test with one universal mount fixture. Framework
- * components are resolved by the project's gallery; ordinary markup uses the
- * package's HTML adapter.
+ * stories are mounted through the project's gallery; ordinary markup uses the
+ * package's HTML adapter. Custom-element aliases are opt-in.
  */
 export function createUniversalTest(options: UniversalMountOptions = {}) {
   const galleryPath = options.galleryPath ?? '/component-gallery.html';
   const rootSelector = options.rootSelector ?? '#root';
-  const componentStories = { ...defaultComponentStories, ...options.componentStories };
+  const componentStories = options.componentStories ?? {};
   const htmlMounts = createMountRegistry({ framework: 'html' });
   const galleryMounts = createMountRegistry({ framework: 'gallery' });
 

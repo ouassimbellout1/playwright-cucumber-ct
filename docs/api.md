@@ -8,13 +8,13 @@ export { test };
 
 const { Given } = createBdd(test);
 Given('the button is mounted', async ({ mount }) => {
-  await mount('<button-component></button-component>');
+  await mount('Button/Default');
 });
 ```
 
-The exported `test` already includes the universal Playwright `mount` fixture. Custom element markup is mapped to a gallery story (`button-component` maps to `Button/Default` by default); other HTML markup is inserted into the gallery root. There is no project fixture file to create.
+The exported `test` already includes the package-managed `mount` fixture. A non-markup string is treated as a story ID and sent to the project's gallery. HTML markup is inserted into the gallery root by the HTML renderer. There is no project fixture file to create.
 
-Call `createUniversalTest({ galleryPath, rootSelector, componentStories })` to create a configured test instance. `componentStories` maps custom element tag names to story IDs, for example `{ 'date-picker': 'Forms/DatePicker' }`.
+Call `createUniversalTest({ galleryPath, rootSelector, componentStories })` to create a configured test instance. `componentStories` is optional and maps custom element tag aliases to story IDs, for example `{ 'date-picker': 'Forms/DatePicker' }`.
 
 ## Registry
 
