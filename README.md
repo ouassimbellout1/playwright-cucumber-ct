@@ -1,14 +1,14 @@
-# @wassimsfrom/playwright-cucumber-ct
+# @wassert/playwright-cucumber-ct
 
 [![Build](https://img.shields.io/github/actions/workflow/status/ouassimbellout1/playwright-cucumber-ct/publish-packages.yml?branch=main&label=Build&logo=github)](https://github.com/ouassimbellout1/playwright-cucumber-ct/actions/workflows/publish-packages.yml)
-[![npm version](https://img.shields.io/npm/v/@wassimsfrom/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
-[![npm downloads](https://img.shields.io/npm/dm/@wassimsfrom/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
+[![npm version](https://img.shields.io/npm/v/@wassert/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
+[![npm downloads](https://img.shields.io/npm/dm/@wassert/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 
 **Cucumber BDD integration helpers for Playwright Component Testing with Vite.**
 
 Configure Gherkin `.feature` files, integrate `playwright-bdd`, and launch a standalone Vite development server for testing UI components.
 
-📦 [npm Package](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
+📦 [npm Package](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 
 ---
 
@@ -18,14 +18,15 @@ Playwright provides browser automation and a powerful test runner.
 
 Cucumber introduces Behavior-Driven Development (BDD), allowing application behavior to be described using human-readable Gherkin scenarios.
 
-**@wassimsfrom/playwright-cucumber-ct** provides utilities for combining Playwright, Cucumber BDD, and a Vite development server in component-focused testing projects.
+**@wassert/playwright-cucumber-ct** provides utilities for combining Playwright, Cucumber BDD, and a Vite development server in component-focused testing projects.
 
 The package includes:
 
 - A typed wrapper around `playwright-bdd`'s `defineBddConfig`.
 - A helper for creating Playwright-compatible Vite `webServer` configurations.
 - A standalone Vite server CLI.
-- Configuration utilities for BDD-based component testing workflows.
+- A package-provided universal `mount` fixture for Cucumber steps.
+- A lower-level mount registry with HTML, React, Vue, Svelte, Angular, and Stencil adapter entry points.
 
 The package builds on existing Playwright and `playwright-bdd` functionality rather than replacing them.
 
@@ -40,7 +41,27 @@ The package builds on existing Playwright and `playwright-bdd` functionality rat
 - ✅ **CLI Support:** Start Vite using `playwright-component-vite-server`.
 - ✅ **Configurable Server:** Customize the root directory and network host.
 - ✅ **CI-Friendly Configuration:** Control whether existing development servers can be reused.
+- ✅ **Universal Mounting:** Register multiple renderers and select one explicitly or automatically.
 - ✅ **Framework Examples:** React, Vue, Svelte, Angular, and Stencil.
+
+## Universal Mounting
+
+Use the package-provided `test` fixture in Cucumber steps:
+
+```ts
+import { createBdd, test } from '@wassert/playwright-cucumber-ct';
+export { test };
+
+const { Given } = createBdd(test);
+
+Given('the button is mounted', async ({ mount }) => {
+  await mount('<button-component></button-component>');
+});
+```
+
+`test` supplies the same `mount` fixture in every framework example. The package maps `button-component` to the `Button/Default` story and sends ordinary markup to its built-in HTML adapter. `createUniversalTest({ componentStories })` lets a project map other custom element tags to gallery stories.
+
+The lower-level registry remains available from `/mount` for projects that want to register renderer callbacks themselves. Specialized adapter entries are available from `/react`, `/vue`, `/svelte`, `/angular`, and `/stencil`.
 
 ---
 
@@ -56,16 +77,19 @@ The repository includes examples covering several UI frameworks.
 | Angular | `examples/angular/` |
 | Stencil | `examples/stencil/` |
 
-The examples demonstrate basic browser-based UI interaction using Playwright, Cucumber BDD, and Vite.
+Each example loads its framework's Button component into a small gallery, then verifies that clicking the button increments its displayed count.
 
 Each example:
 
 1. Loads a page served by Vite.
-2. Inserts a button into the page's `#root` element.
-3. Clicks the button.
-4. Verifies that the button remains visible.
+2. Calls `mount('<button-component></button-component>')` to mount its framework Button.
+3. Clicks the button component.
+4. Verifies that its displayed count changes.
+5. Calls `mount('<button>Save</button>')` to mount raw HTML.
 
-> **Note:** These examples demonstrate DOM interaction. They do not imply that the package provides native component mounting adapters for each framework.
+There is no project-owned Playwright fixture. Each example imports `test` and `createBdd` from this package.
+
+The fixture maps `<button-component>` to the `Button/Default` story exposed by the example gallery. Framework applications provide that gallery using their own renderer and build setup; the same step definition works in every example.
 
 ---
 
@@ -74,26 +98,21 @@ Each example:
 Install the package:
 
 ```bash
-npm install -D @wassimsfrom/playwright-cucumber-ct
+npm install -D @wassert/playwright-cucumber-ct
 ```
 
 ### Peer Dependencies
 
 The package expects:
 
+- `@playwright/test` 1.62 or newer
 - `playwright-bdd`
 - `vite`
 
 Install them if necessary:
 
 ```bash
-npm install -D playwright-bdd vite
-```
-
-Playwright must also be installed separately if it is not already available:
-
-```bash
-npm install -D @playwright/test
+npm install -D @playwright/test playwright-bdd vite
 ```
 
 Ensure the installed dependency versions satisfy the requirements declared by the package.
@@ -119,11 +138,11 @@ import { defineConfig } from '@playwright/test';
 import {
   createViteWebServerConfig,
   definePlaywrightCucumberConfig,
-} from '@wassimsfrom/playwright-cucumber-ct';
+} from '@wassert/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
-  steps: 'tests/***ps/**/*.ts',
+  steps: 'tests/steps/**/*.ts',
   outputDir: 'node_modules/.cache/playwright-bdd',
 });
 
@@ -134,7 +153,7 @@ export default defineConfig({
     command:
       'playwright-component-vite-server --root . --host 127.0.0.1',
 
-    cwd: __dirname,
+    cwd: process.cwd(),
 
     stdoutPattern:
       /http:\/\/(?<component_test_host>[^:/\s]+):(?<component_test_port>\d+)\//,
@@ -159,7 +178,7 @@ features: 'tests/features/**/*.feature'
 ```
 
 ```ts
-steps***tests/steps/**/*.ts'
+steps: 'tests/steps/**/*.ts'
 ```
 
 ```ts
@@ -181,39 +200,43 @@ Create a feature file:
 `tests/features/button.feature`
 
 ```gherkin
-Feature: Button Component
+Feature: Button component
 
-  Scenario: Button remains visible after clicking
+  Scenario: Clicking the button increments the count
     Given the button is mounted
     When I click the button
-    Then the button should remain visible
+    Then the count is 5
 ```
 
 ### Step Definitions
 
 Step definitions connect Gherkin scenarios to Playwright operations.
 
-The included examples use a Vite-served page containing a `#root` element.
+The included examples use a Vite-served component gallery. The package test fixture hides the framework-specific gallery plumbing from step definitions.
 
-The test inserts an HTML button, clicks it, and verifies its visibility.
+The example mounts the framework Button component, clicks it, and checks the resulting count.
 
-A simplified illustration of the browser interactions is:
+A component step calls the package-provided universal mount fixture:
 
 ```ts
-await page.locator('#root').evaluate((root) => {
-  root.innerHTML = '<button>Click me</button>';
+Given('the button is mounted', async ({ mount }) => {
+  await mount('<button-component></button-component>');
 });
-
-await page.getByRole('button').click();
-
-await expect(
-  page.getByRole('button')
-).toBeVisible();
 ```
+
+The fixture resolves `<button-component>` to the Button story in the framework gallery. Steps use the same custom-element markup across React, Vue, Svelte, Angular, and Stencil.
 
 These Playwright operations must be wrapped in the appropriate `playwright-bdd` step definitions.
 
 Refer to the framework examples for complete implementations.
+
+The same fixture handles raw HTML:
+
+```ts
+Given('I mount markup as HTML', async ({ mount }) => {
+  await mount('<button>Save</button>');
+});
+```
 
 ---
 
@@ -284,7 +307,7 @@ It configures BDD feature files, step definitions, and the generated test direct
 ```ts
 import {
   definePlaywrightCucumberConfig,
-} from '@wassimsfrom/playwright-cucumber-ct';
+} from '@wassert/playwright-cucumber-ct';
 ```
 
 **Example**
@@ -292,7 +315,7 @@ import {
 ```ts
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',
-  steps: 'tests/***ps/**/*.ts',
+  steps: 'tests/steps/**/*.ts',
   outputDir: 'node_modules/.cache/playwright-bdd',
 });
 ```
@@ -312,7 +335,7 @@ Creates a Playwright-compatible `webServer` configuration for a Vite server.
 ```ts
 import {
   createViteWebServerConfig,
-} from '@wassimsfrom/playwright-cucumber-ct';
+} from '@wassert/playwright-cucumber-ct';
 ```
 
 **Options**
@@ -374,7 +397,22 @@ npx playwright test --ui
 
 Make sure the browser dependencies are installed and the project configuration is valid.
 
-The exact commands required by the included framework examples may vary.
+To run a repository example, first build the local package, then install and run that example from its directory. For example:
+
+```bash
+npm install
+npm run build
+cd examples/react
+npm ci --install-links --ignore-scripts
+npx playwright install chrome
+npm run test:ct
+```
+
+Use `vue`, `svelte`, `angular`, or `stencil` in place of `react` to run another example. The Stencil example builds its custom elements as part of `test:ct`.
+
+## GitHub Actions
+
+The `publish-packages.yml` workflow calls the reusable `validate.yml` workflow. Validation builds and typechecks the package, checks the npm tarball includes the universal fixture, then typechecks and runs the Cucumber component scenarios for React, Vue, Svelte, Angular, and Stencil in a matrix. A push to `main` publishes after validation succeeds. A manual run can publish from `main` when its `publish` input is enabled.
 
 ---
 
@@ -399,7 +437,7 @@ Expected behavior can be described using Gherkin:
 Scenario: Button interaction
   Given the button is mounted
   When I click the button
-  Then the button should remain visible
+  Then the count is 5
 ```
 
 The implementation remains in TypeScript using Playwright.
@@ -412,14 +450,14 @@ This separation can help teams organize their tests around readable behavioral s
 
 This package does not replace `playwright-bdd`.
 
-Instead, it provides additional configuration utilities.
+It adds a universal mount registry and framework adapter registration alongside its BDD and Vite configuration helpers.
 
 | Tool | Responsibility |
 |------|----------------|
 | Playwright | Browser automation and test execution |
 | playwright-bdd | Gherkin integration with the Playwright test runner |
 | Vite | Development server |
-| @wassimsfrom/playwright-cucumber-ct | BDD configuration wrapper and Vite server integration |
+| @wassert/playwright-cucumber-ct | Universal mount registry, framework adapters, BDD configuration, and Vite server integration |
 
 Use this package when you want these configuration helpers in a component-focused testing project.
 
@@ -435,8 +473,11 @@ Verify the configured feature file pattern:
 features: 'tests/features/**/*.feature'
 ```
 
-Make sure***e files exist in***e specified directory***### Step Definitions Are Not Fou***
-Check the step definition patte***
+Make sure the files exist in the specified directory.
+
+### Step Definitions Are Not Found
+
+Check the step definition pattern:
 
 ```ts
 steps: 'tests/steps/**/*.ts'
@@ -520,7 +561,7 @@ Refer to the repository's `LICENSE` file for licensing information.
 
 ## 🔗 npm Package
 
-[@wassimsfrom/playwright-cucumber-ct](https://www.npmjs.com/package/@wassimsfrom/playwright-cucumber-ct)
+[@wassert/playwright-cucumber-ct](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 
 ---
 

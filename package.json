@@ -1,7 +1,7 @@
 {
-  "name": "@wassimsfrom/playwright-cucumber-ct",
+  "name": "@wassert/playwright-cucumber-ct",
   "version": "0.1.8",
-  "description": "Cucumber BDD integration helpers for Playwright Component Testing with Vite. Configure Gherkin feature files and a standalone Vite development server.",
+  "description": "Universal framework mount adapters and Cucumber BDD integration for Playwright component testing with Vite.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -10,7 +10,74 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./mount": {
+      "types": "./dist/mount.d.ts",
+      "import": "./dist/mount.js",
+      "require": {
+        "types": "./dist/mount.d.cts",
+        "default": "./dist/mount.cjs"
+      }
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": {
+        "types": "./dist/vue.d.cts",
+        "default": "./dist/vue.cjs"
+      }
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "import": "./dist/svelte.js",
+      "require": {
+        "types": "./dist/svelte.d.cts",
+        "default": "./dist/svelte.cjs"
+      }
+    },
+    "./angular": {
+      "types": "./dist/angular.d.ts",
+      "import": "./dist/angular.js",
+      "require": {
+        "types": "./dist/angular.d.cts",
+        "default": "./dist/angular.cjs"
+      }
+    },
+    "./stencil": {
+      "types": "./dist/stencil.d.ts",
+      "import": "./dist/stencil.js",
+      "require": {
+        "types": "./dist/stencil.d.cts",
+        "default": "./dist/stencil.cjs"
+      }
+    },
+    "./html": {
+      "types": "./dist/html.d.ts",
+      "import": "./dist/html.js",
+      "require": {
+        "types": "./dist/html.d.cts",
+        "default": "./dist/html.cjs"
+      }
+    },
+    "./test": {
+      "types": "./dist/test.d.ts",
+      "import": "./dist/test.js",
+      "require": {
+        "types": "./dist/test.d.cts",
+        "default": "./dist/test.cjs"
+      }
     }
   },
   "bin": {
@@ -18,12 +85,14 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/server.ts --bundle --platform=node --format=cjs --outfile=dist/server.cjs --packages=external",
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/test.ts --bundle --platform=node --format=cjs --outfile=dist/test.cjs --packages=external && esbuild src/mount.ts --bundle --platform=node --format=cjs --outfile=dist/mount.cjs --packages=external && esbuild src/html.ts --bundle --platform=node --format=cjs --outfile=dist/html.cjs --packages=external && esbuild src/react.ts --bundle --platform=node --format=cjs --outfile=dist/react.cjs --packages=external && esbuild src/vue.ts --bundle --platform=node --format=cjs --outfile=dist/vue.cjs --packages=external && esbuild src/svelte.ts --bundle --platform=node --format=cjs --outfile=dist/svelte.cjs --packages=external && esbuild src/angular.ts --bundle --platform=node --format=cjs --outfile=dist/angular.cjs --packages=external && esbuild src/stencil.ts --bundle --platform=node --format=cjs --outfile=dist/stencil.cjs --packages=external && esbuild src/server.ts --bundle --platform=node --format=cjs --outfile=dist/server.cjs --packages=external && node scripts/emit-commonjs-types.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "clean": "find . -type d \\( -name node_modules -o -name dist -o -name build -o -name .stencil -o -name .cache -o -name .vite -o -name coverage -o -name test-results -o -name playwright-report -o -name blob-report -o -name .nyc_output -o -name .turbo -o -name .parcel-cache -o -name .next -o -name .output \\) -prune -exec rm -rf -- {} + && find . -type f \\( -name '*.tsbuildinfo' -o -name '*.log' \\) -not -path './.git/*' -delete"
   },
   "keywords": [
     "playwright",
@@ -61,10 +130,12 @@
     "access": "public"
   },
   "peerDependencies": {
+    "@playwright/test": ">=1.62",
     "playwright-bdd": ">=9",
     "vite": ">=8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.0",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "playwright-bdd": "^9.2.1",

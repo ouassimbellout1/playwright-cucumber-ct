@@ -1,4 +1,4 @@
 import { mount } from 'svelte';
-import Counter from './Counter.svelte';
+import Button from './Button.svelte';
 
-mount(Counter, { target: document.getElementById('app')! });
+mount(Button, { target: document.getElementById('app')! });

@@ -1,10 +1,10 @@
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Counter } from './Counter';
+import { Button } from './Button';
 
 const root = createRoot(document.querySelector('#root')!);
 const stories = {
-  'Counter/Default': () => createElement(Counter),
+  'Button/Default': () => createElement(Button, { initial: 4 }),
 };
 
 declare global {

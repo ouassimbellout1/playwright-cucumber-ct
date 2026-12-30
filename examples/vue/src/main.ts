@@ -1,4 +1,4 @@
 import { createApp } from 'vue';
-import Counter from './Counter.vue';
+import Button from './Button.vue';
 
-createApp(Counter).mount('#app');
+createApp(Button).mount('#app');

@@ -1,5 +1,9 @@
 import { defineBddConfig } from 'playwright-bdd';
 
+export * from './mount.js';
+export { createBdd, createUniversalTest, test } from './test.js';
+export type { UniversalMountOptions } from './test.js';
+
 export type PlaywrightCucumberConfig = Parameters<typeof defineBddConfig>[0];
 
 export interface ViteWebServerConfig {

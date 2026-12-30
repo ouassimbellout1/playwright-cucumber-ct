@@ -1,8 +1,8 @@
 import { mount, unmount } from 'svelte';
-import Counter from './Counter.svelte';
+import Button from './Button.svelte';
 
 let instance: ReturnType<typeof mount> | undefined;
-const stories = { 'Counter/Default': Counter };
+const stories = { 'Button/Default': Button };
 
 declare global {
   interface Window {

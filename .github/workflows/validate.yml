@@ -1,0 +1,94 @@
+name: Validate package and framework examples
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and validate package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Typecheck and build package
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Verify npm tarball
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "
+            const fs = require('node:fs');
+            const output = JSON.parse(fs.readFileSync('pack.json', 'utf8'));
+            const pack = Array.isArray(output) ? output[0] : output[Object.keys(output)[0]];
+            if (!pack) throw new Error('npm pack returned no package metadata.');
+            const files = new Set(pack.files.map((file) => file.path));
+            for (const expected of [
+              'package.json',
+              'README.md',
+              'dist/index.js',
+              'dist/index.d.ts',
+              'dist/test.js',
+              'dist/test.d.ts',
+            ]) {
+              if (!files.has(expected)) throw new Error('Missing published file: ' + expected);
+            }
+          "
+
+  frameworks:
+    name: ${{ matrix.framework }} component example
+    needs: package
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [stencil, react, vue, svelte, angular]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: examples/${{ matrix.framework }}/package-lock.json
+
+      - name: Install package dependencies and build
+        run: |
+          npm install
+          npm run build
+
+      - name: Install framework dependencies
+        working-directory: examples/${{ matrix.framework }}
+        run: npm ci --install-links --ignore-scripts
+
+      - name: Install Chrome for Playwright
+        working-directory: examples/${{ matrix.framework }}
+        run: npx playwright install --with-deps chrome
+
+      - name: Typecheck framework example
+        working-directory: examples/${{ matrix.framework }}
+        run: |
+          if [ "${{ matrix.framework }}" = "angular" ]; then
+            node_modules/.bin/tsc --noEmit -p tsconfig.json
+          else
+            ../../node_modules/.bin/tsc --noEmit -p tsconfig.json
+          fi
+
+      - name: Run component scenarios
+        working-directory: examples/${{ matrix.framework }}
+        run: npm run test:ct

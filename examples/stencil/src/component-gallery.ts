@@ -1,4 +1,4 @@
-const stories = { 'Counter/Default': '<counter-component></counter-component>' };
+const stories = { 'Button/Default': '<button-component></button-component>' };
 const root = document.querySelector('#root')!;
 
 declare global {

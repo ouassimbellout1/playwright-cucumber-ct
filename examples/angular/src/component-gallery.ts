@@ -1,10 +1,10 @@
 import 'zone.js';
 import { bootstrapApplication } from '@angular/platform-browser';
 import type { ApplicationRef } from '@angular/core';
-import { CounterComponent } from './Counter';
+import { ButtonComponent } from './Button';
 
 let app: ApplicationRef | undefined;
-const stories = { 'Counter/Default': CounterComponent };
+const stories = { 'Button/Default': ButtonComponent };
 const root = document.querySelector('#root')!;
 
 declare global {

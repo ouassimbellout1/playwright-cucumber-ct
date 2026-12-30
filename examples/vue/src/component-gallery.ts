@@ -1,8 +1,8 @@
 import { createApp, type App } from 'vue';
-import Counter from './Counter.vue';
+import Button from './Button.vue';
 
 let app: App | undefined;
-const stories = { 'Counter/Default': Counter };
+const stories = { 'Button/Default': Button };
 
 declare global {
   interface Window {

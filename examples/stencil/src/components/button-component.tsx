@@ -1,10 +1,10 @@
 import { Component, h, State } from '@stencil/core';
 
 @Component({
-  tag: 'counter-component',
+  tag: 'button-component',
   shadow: true,
 })
-export class CounterComponent {
+export class ButtonComponent {
   @State() private count = 0;
 
   render() {

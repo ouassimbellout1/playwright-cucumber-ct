@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { createViteWebServerConfig, definePlaywrightCucumberConfig } from '@wassimsfrom/playwright-cucumber-ct';
+import { createViteWebServerConfig, definePlaywrightCucumberConfig } from '@wassert/playwright-cucumber-ct';
 
 const testDir = definePlaywrightCucumberConfig({
   features: 'tests/features/**/*.feature',

@@ -1,5 +1,5 @@
 import 'zone.js';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { CounterComponent } from './Counter';
+import { ButtonComponent } from './Button';
 
-bootstrapApplication(CounterComponent).catch((error: unknown) => console.error(error));
+bootstrapApplication(ButtonComponent).catch((error: unknown) => console.error(error));

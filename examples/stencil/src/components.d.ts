@@ -6,32 +6,32 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface CounterComponent {
+    interface ButtonComponent {
     }
 }
 declare global {
-    interface HTMLCounterComponentElement extends Components.CounterComponent, HTMLStencilElement {
+    interface HTMLButtonComponentElement extends Components.ButtonComponent, HTMLStencilElement {
     }
-    var HTMLCounterComponentElement: {
-        prototype: HTMLCounterComponentElement;
-        new (): HTMLCounterComponentElement;
+    var HTMLButtonComponentElement: {
+        prototype: HTMLButtonComponentElement;
+        new (): HTMLButtonComponentElement;
     };
     interface HTMLElementTagNameMap {
-        "counter-component": HTMLCounterComponentElement;
+        "button-component": HTMLButtonComponentElement;
     }
 }
 declare namespace LocalJSX {
-    interface CounterComponent {
+    interface ButtonComponent {
     }
     interface IntrinsicElements {
-        "counter-component": CounterComponent;
+        "button-component": ButtonComponent;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "counter-component": LocalJSX.IntrinsicElements["counter-component"] & JSXBase.HTMLAttributes<HTMLCounterComponentElement>;
+            "button-component": LocalJSX.IntrinsicElements["button-component"] & JSXBase.HTMLAttributes<HTMLButtonComponentElement>;
         }
     }
 }
