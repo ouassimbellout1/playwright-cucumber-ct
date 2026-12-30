@@ -1,7 +1,7 @@
 {
   "name": "@wassert/playwright-cucumber-ct",
   "version": "0.1.11",
-  "description": "Universal framework mount adapters and Cucumber BDD integration for Playwright component testing with Vite.",
+  "description": "Universal framework mount adapters and Cucumber BDD integration for Playwright component testing.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -133,6 +133,11 @@
     "@playwright/test": ">=1.62",
     "playwright-bdd": ">=9",
     "vite": ">=8"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@playwright/test": "^1.62.0",

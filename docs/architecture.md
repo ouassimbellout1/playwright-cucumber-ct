@@ -4,7 +4,7 @@ The package exposes three distinct paths:
 
 1. The default Cucumber path exports `test` and `createBdd`. Its `mount` fixture sends story IDs to an application-owned gallery and plain markup to the HTML renderer.
 2. The lower-level `MountRegistry` is an opt-in API. Framework adapter entries register callbacks with this registry; the package fixture does not select those framework adapters directly.
-3. The Vite server CLI is an optional way to start a test server. BDD configuration and server startup are separate from component rendering.
+3. The included Vite server CLI is an optional way to start a test server. Projects can instead configure their own component server command, such as Vite or Webpack. BDD configuration and server startup are separate from component rendering.
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
   Framework --> Angular["Angular"]
   Framework --> Stencil["Stencil"]
   Project --> Config["BDD configuration helpers"]
-  Project -. optional .-> Server["Vite server CLI"]
+  Project -. optional .-> Server["Configured component server"]
   Server --> Gallery
   RegistryUser["custom registry users"] --> Registry["MountRegistry API"]
   Registry --> Adapters["registered callbacks"]

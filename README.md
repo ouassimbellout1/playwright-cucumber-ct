@@ -4,9 +4,9 @@
 [![npm version](https://img.shields.io/npm/v/@wassert/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 [![npm downloads](https://img.shields.io/npm/dm/@wassert/playwright-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 
-**Cucumber BDD integration helpers for Playwright Component Testing with Vite.**
+**Cucumber BDD integration helpers for Playwright Component Testing.**
 
-Configure Gherkin `.feature` files, integrate `playwright-bdd`, and launch a standalone Vite development server for testing UI components.
+Configure Gherkin `.feature` files, integrate `playwright-bdd`, and run component tests with the development server used by your project, such as Vite or Webpack.
 
 📦 [npm Package](https://www.npmjs.com/package/@wassert/playwright-cucumber-ct)
 
@@ -23,7 +23,7 @@ Cucumber introduces Behavior-Driven Development (BDD), allowing application beha
 The package includes:
 
 - A typed wrapper around `playwright-bdd`'s `defineBddConfig`.
-- A helper for creating Playwright-compatible Vite `webServer` configurations.
+- A helper for creating Playwright-compatible `webServer` configurations for any development server.
 - A standalone Vite server CLI.
 - A package-provided universal `mount` fixture for Cucumber steps.
 - A lower-level mount registry with HTML, React, Vue, Svelte, Angular, and Stencil adapter entry points.
@@ -36,8 +36,8 @@ The package builds on existing Playwright and `playwright-bdd` functionality rat
 
 - ✅ **Cucumber BDD Integration:** Configure Gherkin feature files using `playwright-bdd`.
 - ✅ **TypeScript Support:** Typed configuration helpers.
-- ✅ **Vite Integration:** Launch a standalone Vite development server.
-- ✅ **Playwright WebServer Configuration:** Simplify Vite server configuration.
+- ✅ **Flexible Component Server:** Use the development server configured by your project, including Vite or Webpack.
+- ✅ **Playwright WebServer Configuration:** Configure any component server with one helper.
 - ✅ **CLI Support:** Start Vite using `playwright-component-vite-server`.
 - ✅ **Configurable Server:** Customize the root directory and network host.
 - ✅ **CI-Friendly Configuration:** Control whether existing development servers can be reused.
@@ -107,12 +107,13 @@ The package expects:
 
 - `@playwright/test` 1.62 or newer
 - `playwright-bdd`
-- `vite`
+- `vite` (optional; needed only for the included Vite server CLI)
 
 Install them if necessary:
 
 ```bash
-npm install -D @playwright/test playwright-bdd vite
+npm install -D @playwright/test playwright-bdd
+# Add vite if you want to use the included Vite server CLI or Vite directly.
 ```
 
 Ensure the installed dependency versions satisfy the requirements declared by the package.
@@ -124,9 +125,9 @@ Ensure the installed dependency versions satisfy the requirements declared by th
 The package provides two main configuration helpers:
 
 - `definePlaywrightCucumberConfig`
-- `createViteWebServerConfig`
+- `createWebServerConfig`
 
-These helpers simplify integrating `playwright-bdd` with a standalone Vite server.
+These helpers simplify integrating `playwright-bdd` with the component server used by your project.
 
 ### Step 1: Configure Playwright
 
@@ -136,7 +137,7 @@ Create or update `playwright.config.ts`:
 import { defineConfig } from '@playwright/test';
 
 import {
-  createViteWebServerConfig,
+  createWebServerConfig,
   definePlaywrightCucumberConfig,
 } from '@wassert/playwright-cucumber-ct';
 
@@ -149,7 +150,7 @@ const testDir = definePlaywrightCucumberConfig({
 export default defineConfig({
   testDir,
 
-  webServer: createViteWebServerConfig({
+  webServer: createWebServerConfig({
     command:
       'playwright-component-vite-server --root . --host 127.0.0.1',
 
@@ -165,8 +166,8 @@ export default defineConfig({
 
 1. `definePlaywrightCucumberConfig` configures the BDD test directory.
 2. The helper delegates configuration to `playwright-bdd`.
-3. `createViteWebServerConfig` creates the Playwright web server configuration.
-4. Playwright starts the standalone Vite server.
+3. `createWebServerConfig` creates the Playwright web server configuration.
+4. Playwright starts the command configured by the consuming project.
 5. Cucumber scenarios can be executed through the Playwright testing workflow.
 
 ### Configuration Paths
@@ -185,7 +186,7 @@ steps: 'tests/steps/**/*.ts'
 outputDir: 'node_modules/.cache/playwright-bdd'
 ```
 
-The `stdoutPattern` regular expression must match the URL printed by the Vite server.
+The `stdoutPattern` regular expression must match the URL printed by your component server. For servers that do not print a URL, configure Playwright's `webServer` directly with `url` instead of using this helper.
 
 ---
 
@@ -326,15 +327,15 @@ The generated test directory produced by `playwright-bdd`.
 
 ---
 
-### `createViteWebServerConfig(options)`
+### `createWebServerConfig(options)`
 
-Creates a Playwright-compatible `webServer` configuration for a Vite server.
+Creates a Playwright-compatible `webServer` configuration for the command that starts your component server. The command can launch Vite, Webpack, or another development server.
 
 **Import**
 
 ```ts
 import {
-  createViteWebServerConfig,
+  createWebServerConfig,
 } from '@wassert/playwright-cucumber-ct';
 ```
 
@@ -342,7 +343,7 @@ import {
 
 | Option | Description |
 |--------|-------------|
-| `command` | Command used to start the Vite server |
+| `command` | Command used to start the component server |
 | `cwd` | Working directory used by Playwright |
 | `stdoutPattern` | Regular expression used to identify the server URL |
 | `reuseExistingServer` | Optional override for server reuse |
@@ -358,7 +359,7 @@ This allows reuse of an existing server outside CI environments.
 **Example**
 
 ```ts
-const webServer = createViteWebServerConfig({
+const webServer = createWebServerConfig({
   command:
     'playwright-component-vite-server --root . --host 127.0.0.1',
 
@@ -370,6 +371,8 @@ const webServer = createViteWebServerConfig({
   reuseExistingServer: !process.env.CI,
 });
 ```
+
+Existing projects can keep importing `createViteWebServerConfig`; it remains available as a deprecated alias.
 
 ---
 

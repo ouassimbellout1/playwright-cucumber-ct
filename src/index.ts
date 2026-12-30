@@ -6,7 +6,7 @@ export type { UniversalMountOptions } from './test.js';
 
 export type PlaywrightCucumberConfig = Parameters<typeof defineBddConfig>[0];
 
-export interface ViteWebServerConfig {
+export interface WebServerConfig {
   command: string;
   cwd: string;
   reuseExistingServer: boolean;
@@ -15,7 +15,7 @@ export interface ViteWebServerConfig {
   };
 }
 
-export interface ViteWebServerOptions {
+export interface WebServerOptions {
   command: string;
   cwd: string;
   stdoutPattern: RegExp;
@@ -28,12 +28,12 @@ export function definePlaywrightCucumberConfig(
   return defineBddConfig(config);
 }
 
-export function createViteWebServerConfig({
+export function createWebServerConfig({
   command,
   cwd,
   stdoutPattern,
   reuseExistingServer = !process.env.CI,
-}: ViteWebServerOptions): ViteWebServerConfig {
+}: WebServerOptions): WebServerConfig {
   return {
     command,
     cwd,
@@ -43,3 +43,12 @@ export function createViteWebServerConfig({
     },
   };
 }
+
+/** @deprecated Use createWebServerConfig for Vite, Webpack, or another server. */
+export type ViteWebServerConfig = WebServerConfig;
+
+/** @deprecated Use createWebServerConfig for Vite, Webpack, or another server. */
+export type ViteWebServerOptions = WebServerOptions;
+
+/** @deprecated Use createWebServerConfig for Vite, Webpack, or another server. */
+export const createViteWebServerConfig = createWebServerConfig;
