@@ -1,6 +1,6 @@
 # Stencil example
 
-This example serves the Stencil Button component through Vite. Its Cucumber steps use the package-provided `mount` fixture with the `Button/Default` story ID and raw HTML with `mount('<button>Save</button>')`. The gallery resolves the story using Stencil; no example-owned Playwright fixture is required.
+This example serves the Stencil Button component through Vite. Its Cucumber steps use `mount('<button-component></button-component>')`; the package maps that tag to `Button/Default`, which the gallery renders with Stencil. Raw HTML is mounted with `mount('<button>Save</button>')`. No example-owned Playwright fixture is required.
 
 From this folder, run:
 

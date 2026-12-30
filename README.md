@@ -46,7 +46,7 @@ The package builds on existing Playwright and `playwright-bdd` functionality rat
 
 ## Universal Mounting
 
-Use story IDs for framework components and markup strings for plain HTML:
+Use the package fixture with the same component markup in each framework:
 
 ```ts
 import { createBdd, test } from '@wassert/playwright-cucumber-ct';
@@ -55,11 +55,11 @@ export { test };
 const { Given } = createBdd(test);
 
 Given('the button is mounted', async ({ mount }) => {
-  await mount('Button/Default');
+  await mount('<button-component></button-component>');
 });
 ```
 
-`test` supplies the same `mount` fixture in every framework example. A story ID is passed to the project's component gallery; ordinary markup is sent to the package's HTML renderer. `createUniversalTest({ componentStories })` optionally lets a project map custom-element tags to story IDs. The package has no framework-specific default component mapping.
+`test` supplies the same `mount` fixture in every framework example. By default, the package maps `<button-component>` to the `Button/Default` story in the project's component gallery; ordinary markup is sent to the package's HTML renderer. Story IDs can also be mounted directly. `createUniversalTest({ componentStories })` lets a project add or override custom-element aliases.
 
 The lower-level registry is a separate opt-in API at `/mount` for projects that want to register renderer callbacks themselves. Specialized adapter entries are available from `/react`, `/vue`, `/svelte`, `/angular`, and `/stencil`.
 
@@ -82,14 +82,14 @@ Each example loads its framework's Button component into a small gallery, then v
 Each example:
 
 1. Loads a page served by Vite.
-2. Calls `mount('Button/Default')` to mount its framework Button story.
+2. Calls `mount('<button-component></button-component>')` to mount its framework Button story.
 3. Clicks the button component.
 4. Verifies that its displayed count changes.
 5. Calls `mount('<button>Save</button>')` to mount raw HTML.
 
 There is no project-owned Playwright fixture. Each example imports `test` and `createBdd` from this package.
 
-Each application exposes the `Button/Default` story through its gallery using its own renderer and build setup. The step definition is the same in every example.
+Each application's gallery exposes the `Button/Default` story using its own renderer and build setup. The shared package alias resolves the component markup to that story.
 
 ---
 
@@ -220,11 +220,11 @@ A component step calls the package-provided universal mount fixture:
 
 ```ts
 Given('the button is mounted', async ({ mount }) => {
-  await mount('Button/Default');
+  await mount('<button-component></button-component>');
 });
 ```
 
-The story ID keeps the step independent of the framework. Each application's gallery resolves that ID to its local component implementation. A project that prefers a custom-element shorthand can opt into a `componentStories` mapping.
+The package maps this component tag to the `Button/Default` story. Each application's gallery resolves that ID to its local component implementation. Projects can add or override aliases through `componentStories`.
 
 These Playwright operations must be wrapped in the appropriate `playwright-bdd` step definitions.
 

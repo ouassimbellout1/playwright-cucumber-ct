@@ -5,7 +5,7 @@ export { test };
 const { Given, When, Then } = createBdd(test);
 
 Given('the button is mounted', async ({ mount }) => {
-  await mount('Button/Default');
+  await mount('<button-component></button-component>');
 });
 
 Given('the component root is empty', async ({ page }) => {

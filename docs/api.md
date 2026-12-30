@@ -8,13 +8,13 @@ export { test };
 
 const { Given } = createBdd(test);
 Given('the button is mounted', async ({ mount }) => {
-  await mount('Button/Default');
+  await mount('<button-component></button-component>');
 });
 ```
 
-The exported `test` already includes the package-managed `mount` fixture. A non-markup string is treated as a story ID and sent to the project's gallery. HTML markup is inserted into the gallery root by the HTML renderer. There is no project fixture file to create.
+The exported `test` already includes the package-managed `mount` fixture. By default, `<button-component>` maps to the `Button/Default` story in the project's gallery. Other non-markup strings are treated as story IDs, and unmapped HTML markup is inserted into the gallery root by the HTML renderer. There is no project fixture file to create.
 
-Call `createUniversalTest({ galleryPath, rootSelector, componentStories })` to create a configured test instance. `componentStories` is optional and maps custom element tag aliases to story IDs, for example `{ 'date-picker': 'Forms/DatePicker' }`.
+Call `createUniversalTest({ galleryPath, rootSelector, componentStories })` to create a configured test instance. `componentStories` adds or overrides custom element tag aliases, for example `{ 'date-picker': 'Forms/DatePicker' }`.
 
 ## Registry
 
