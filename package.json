@@ -1,6 +1,6 @@
 {
   "name": "@wassert/playwright-cucumber-ct",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Universal framework mount adapters and Cucumber BDD integration for Playwright component testing.",
   "type": "module",
   "main": "./dist/index.cjs",
